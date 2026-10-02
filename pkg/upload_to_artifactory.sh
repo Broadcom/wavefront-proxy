@@ -20,8 +20,7 @@ declare -A RPM_DISTROS=([el]="6 7 8 9" [ol]="6 7 8 9" [fedora]="27 29 30 31" [op
 for distro in "${!RPM_DISTROS[@]}"; do
      for ver in ${RPM_DISTROS[${distro}]}; do
          echo ${distro}: ${ver}
-         for arch in "x86_64 noarch"; do
-             curl -u${ARTIFACTORY_USER}:${ARTIFACTORY_PASS} -XPUT ${ARTIFACTORY_URL}/${RPM_REPO}/${distro}/${ver}/${arch}/${RPM_PACKAGE} -T out/${RPM_PACKAGE}
-         done
+         curl -u${ARTIFACTORY_USER}:${ARTIFACTORY_PASS} -XPUT ${ARTIFACTORY_URL}/${RPM_REPO}/${distro}/${ver}/${RPM_ARCH}/${RPM_PACKAGE} -T out/${RPM_PACKAGE}
      done
 done
+ 
