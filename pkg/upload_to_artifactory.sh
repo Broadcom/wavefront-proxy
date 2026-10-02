@@ -10,7 +10,7 @@ for distro in ${DEBIAN_DISTROS}; do
     DEB_PKG_PROPS="${DEB_PKG_PROPS};deb.distribution=${distro}";
 done
 
-curl -u${ARTIFACTORY_USER}:${ARTIFACTORY_PASS} -XPUT ${ARTIFACTORY_URL}/${DEB_REPO}/pool/main/w/wavefront-proxy/${DEB_PACKAGE};${DEB_PKG_PROPS} -T out/${DEB_PACKAGE}
+curl -u${ARTIFACTORY_USER}:${ARTIFACTORY_PASS} -XPUT "${ARTIFACTORY_URL}/${DEB_REPO}/pool/main/w/wavefront-proxy/${DEB_PACKAGE};${DEB_PKG_PROPS}" -T out/${DEB_PACKAGE}
 
 
 # Deploy RPM packages
@@ -23,4 +23,3 @@ for distro in "${!RPM_DISTROS[@]}"; do
          curl -u${ARTIFACTORY_USER}:${ARTIFACTORY_PASS} -XPUT ${ARTIFACTORY_URL}/${RPM_REPO}/${distro}/${ver}/${RPM_ARCH}/${RPM_PACKAGE} -T out/${RPM_PACKAGE}
      done
 done
- 
