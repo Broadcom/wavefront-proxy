@@ -18,6 +18,8 @@ import javax.annotation.Nullable;
 public class FileBasedTaskQueue<T extends DataSubmissionTask<T>> implements TaskQueue<T> {
   private static final Logger log = Logger.getLogger(FileBasedTaskQueue.class.getCanonicalName());
 
+  private final DirectByteArrayOutputStream bytes = new DirectByteArrayOutputStream();
+
   private volatile T head;
 
   private final AtomicLong currentWeight = new AtomicLong();
@@ -61,10 +63,7 @@ public class FileBasedTaskQueue<T extends DataSubmissionTask<T>> implements Task
 
   @Override
   public void add(@Nonnull T entry) throws IOException {
-    // Callers (sender flush loop, buffer drains, memory guard, retry processor) may add
-    // concurrently, so each call needs its own buffer. Serializing outside any lock keeps
-    // compression parallel; QueueFile.add() already serializes the actual write.
-    DirectByteArrayOutputStream bytes = new DirectByteArrayOutputStream();
+    bytes.reset();
     taskConverter.serializeToStream(entry, bytes);
     queueFile.add(bytes.getArray(), 0, bytes.size());
     currentWeight.addAndGet(entry.weight());
